@@ -6,9 +6,7 @@ entities:
       consumption: sensor.battery_discharge
       production: sensor.battery_charge
   grid:
-    entity:
-      consumption: sensor.grid_consumption
-      production: sensor.feed_in
+    entity: sensor.octopus_energy_electricity_21l4171264_1012675233301_current_demand
     use_metadata: false
     secondary_info:
       color_value: false

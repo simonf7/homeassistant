@@ -10,9 +10,6 @@ entities:
   - entity: calendar.myschedule_rota
     label: Amy
     accent_color: '#ffaaaa'
-  - entity: calendar.webcal_teamer_net_teams_121353_norwich_ice_events_subscription_ics_e8bc56
-    label: Football
-    accent_color: '#ffffff'
 view: month
 toolbar:
   show: true

@@ -1,0 +1,22 @@
+# lovelace_gen
+type: vertical-stack
+cards:
+  - type: entities
+    entities:
+      - entity: light.amy_s
+        secondary_info: brightness
+      - entity: light.h619a_6e5e
+        secondary_info: brightness
+  - type: thermostat
+    entity: climate.amys_radiator
+    name: Amy's Radiator
+    features:
+      - type: climate-hvac-modes
+        style: dropdown
+        hvac_modes:
+          - auto
+          - heat
+          - 'off'
+  - !include
+    - snippet-thermometer.yaml
+    - entity: sensor.amys_thermometer

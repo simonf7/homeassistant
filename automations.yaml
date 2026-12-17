@@ -315,8 +315,11 @@
     AM
   triggers:
   - trigger: state
-    entity_id: sensor.kitchen_washing_machine_job_state
-    to: Finish
+    entity_id:
+    - sensor.kitchen_washing_machine_job_state
+    to:
+    - Finish
+    from:
   conditions:
   - condition: time
     after: 07:30:00

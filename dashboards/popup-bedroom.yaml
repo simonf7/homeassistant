@@ -1,0 +1,22 @@
+# lovelace_gen
+type: vertical-stack
+cards:
+  - type: entities
+    entities:
+      - entity: light.bedroom
+        secondary_info: brightness
+      - entity: light.bed_lights
+        secondary_info: brightness
+  - type: thermostat
+    entity: climate.bedroom_radiator
+    name: Bedroom Radiator
+    features:
+      - type: climate-hvac-modes
+        style: dropdown
+        hvac_modes:
+          - auto
+          - heat
+          - 'off'
+  - !include
+    - snippet-thermometer.yaml
+    - entity: sensor.bedroom_thermometer

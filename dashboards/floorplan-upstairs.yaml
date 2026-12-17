@@ -55,6 +55,8 @@
         icon: led-strip-variant
         x: 57%
         y: 86%
+        popup: popup-harry-room.yaml
+        title: Harry's Room
     - !include
       - button-light.yaml
       - entity: light.bathroom
@@ -75,69 +77,93 @@
         icon: lightbulb
         x: 28%
         y: 22%
+        popup: popup-bedroom.yaml
+        title: Bedroom
     - !include
       - button-light.yaml
       - entity: light.bed_lights
         icon: led-strip-variant
         x: 24%
         y: 41%
+        popup: popup-bedroom.yaml
+        title: Bedroom
     - !include # spareroom
       - button-light.yaml
       - entity: light.spare_room
         icon: lightbulb
         x: 75.5%
         y: 22%
+        popup: popup-spareroom.yaml
+        title: Spare Room
     - !include 
       - button-light.yaml
       - entity: light.tube
         icon: led-strip-variant
         x: 86%
         y: 55%
+        popup: popup-harry-room.yaml
+        title: Harry's Room
     - !include 
       - button-light.yaml
       - entity: light.harry_s_room_wall
         icon: led-strip-variant
         x: 86%
         y: 87%
+        popup: popup-harry-room.yaml
+        title: Harry's Room
     - !include
       - button-light.yaml
       - entity: light.amy_s
         icon: lightbulb
         x: 28%
         y: 70%
+        popup: popup-amy-room.yaml
+        title: Amy's Room
     - !include 
       - button-light.yaml
       - entity: light.h619a_6e5e
         icon: led-strip-variant
         x: 18%
         y: 70%
+        popup: popup-amy-room.yaml
+        title: Amy's Room
     - !include
       - button-light.yaml
       - entity: light.harry_s_light
         icon: lightbulb
         x: 72%
         y: 70%
+        popup: popup-harry-room.yaml
+        title: Harry's Room
 
     - !include # amy's radiator
       - button-radiator.yaml
       - entity: amys_radiator
         x: 28%
         y: 91%
+        popup: popup-amy-room.yaml
+        title: Amy's Room
     - !include # spareroom radiator
       - button-radiator.yaml
       - entity: spare_room_radiator
         x: 75.5%
         y: 9%
+        popup: popup-spareroom.yaml
+        title: Spare Room
     - !include # bedroom radiator
       - button-radiator.yaml
       - entity: bedroom_radiator
         x: 30%
         y: 9%
+        popup: popup-bedroom.yaml
+        title: Bedroom
     - !include # harry's radiator
       - button-radiator.yaml
       - entity: harrys_radiator
         x: 72%
         y: 91%
+        popup: popup-harry-room.yaml
+        title: Harry's Room
 
     - !include # bathroom thermometer
       - button-thermometer.yaml

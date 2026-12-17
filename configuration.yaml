@@ -48,7 +48,7 @@ lovelace:
       filename: dashboards/dashboard-portal.yaml
     full-calendar:
       mode: yaml
-      title: Full Calendar
+      title: Calendar
       icon: mdi:calendar-month
       show_in_sidebar: true
       filename: dashboards/dashboard-calendar.yaml
@@ -70,3 +70,53 @@ lovelace:
       icon: mdi:home
       show_in_sidebar: true
       filename: dashboards/dashboard-house.yaml
+
+# Virtual media player for the TV to allow for power on/off and volume control via Harmony Hub
+media_player:
+  - platform: universal
+    name: Living Room TV
+    unique_id: living_room_tv_universal
+    device_class: tv
+    children:
+      - media_player.50ex750_series
+    state_template: >
+      {% if is_state('media_player.50ex750_series', 'unavailable') or is_state('media_player.50ex750_series', 'off') %}
+        off
+      {% else %}
+        {{ states('media_player.50ex750_series') }}
+      {% endif %}
+    commands:
+      turn_on:
+        action: remote.send_command
+        target:
+          entity_id: remote.harmony
+        data:
+          device: 'Panasonic TV'
+          command: 'PowerOn'
+      turn_off:
+        action: remote.send_command
+        target:
+          entity_id: remote.harmony
+        data:
+          device: 'Panasonic TV'
+          command: 'PowerOff'
+      volume_set:
+        action: media_player.volume_set
+        target:
+          entity_id: media_player.50ex750_series
+        data:
+          volume_level: '{{ volume_level }}'
+      volume_up:
+        action: media_player.volume_up
+        target:
+          entity_id: media_player.50ex750_series
+      volume_down:
+        action: media_player.volume_down
+        target:
+          entity_id: media_player.50ex750_series
+      volume_mute:
+        action: media_player.volume_mute
+        target:
+          entity_id: media_player.50ex750_series
+        data:
+          is_volume_muted: "{{ not state_attr('media_player.50ex750_series', 'is_volume_muted') }}"

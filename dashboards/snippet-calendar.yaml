@@ -9,10 +9,6 @@ entities:
     color: ''
     label: '🍽️ Amy'
     accent_color: '#ffaaaa'
-  - entity: >-
-      calendar.webcal_teamer_net_teams_121353_norwich_ice_events_subscription_ics_e8bc56
-    label: '⚽'
-    accent_color: '#ffffff'
 days_to_show: 14
 compact_days_to_show: 0
 weather:
