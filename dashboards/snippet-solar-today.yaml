@@ -10,9 +10,11 @@ tap_action:
   action: fire-dom-event
   browser_mod:
     service: browser_mod.popup
-    data:
-      title: Solar Today
-      content: !include popup-solar-today.yaml
+    data: !include
+      - popup-solar-today.yaml
+      - title: Solar Today
+        forecast_entity: sensor.solcast_pv_forecast_forecast_today
+        actual_entity: sensor.solar_energy_today
 custom_fields:
   icon: |
     [[[

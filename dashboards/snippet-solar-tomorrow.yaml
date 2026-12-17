@@ -6,7 +6,14 @@ show_icon: false
 show_name: false
 show_state: false
 tap_action:
-  action: none
+  action: fire-dom-event
+  browser_mod:
+    service: browser_mod.popup
+    data: !include
+      - popup-solar-today.yaml
+      - title: Solar Tomorrow
+        forecast_entity: sensor.solcast_pv_forecast_forecast_tomorrow
+        offset: '+1d'
 custom_fields:
   icon: |
     [[[

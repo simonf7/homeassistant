@@ -1,1 +1,50 @@
-type: energy-solar-graph
+# lovelace_gen
+title: "{{ title | default('Solar Production') }}"
+content:
+  type: vertical-stack
+  cards:
+    - type: custom:apexcharts-card
+      graph_span: 24h
+      span:
+        start: day
+        {% if offset is defined and offset %}
+        offset: "{{ offset }}"
+        {% endif %}
+      header:
+        show: true
+        show_states: true
+      apex_config:
+        chart:
+          height: 260px
+        tooltip:
+          shared: true
+      series:
+        - entity: "{{ forecast_entity }}"
+          name: Forecast
+          show:
+            in_header: raw
+          type: line
+          color: "#c8c8c8"
+          stroke_dash: 6
+          stroke_width: 2
+          data_generator: |
+            return entity.attributes.detailedForecast.map((entry) => {
+              return [new Date(entry.period_start), entry.pv_estimate];
+            });
+        {% if actual_entity is defined and actual_entity %}
+        - entity: "{{ actual_entity }}"
+          name: Generated
+          show:
+            in_header: raw
+          type: column
+          color: "#ff9800"
+          group_by:
+            func: delta
+            duration: 1h
+            fill: zero
+            align: middle
+        {% endif %}
+    {% if actual_entity is defined and actual_entity %}
+    - type: energy-usage-graph
+      title: Usage Today
+    {% endif %}
