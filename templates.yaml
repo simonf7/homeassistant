@@ -28,3 +28,44 @@
         {% set cond = daily['weather.forecast_home'].forecast[1].condition %}
         {% set mapper = {'clear-night': 'weather-night', 'cloudy': 'weather-cloudy', 'fog': 'weather-fog', 'hail': 'weather-hail', 'lightning': 'weather-lightning', 'lightning-rainy': 'weather-lightning-rainy', 'partlycloudy': 'weather-partly-cloudy', 'pouring': 'weather-pouring', 'rainy': 'weather-rainy', 'snowy': 'weather-snowy', 'snowy-rainy': 'weather-snowy-rainy', 'sunny': 'weather-sunny', 'windy': 'weather-windy', 'windy-variant': 'weather-windy-variant', 'exceptional': 'alert-circle-outline'} %}
         mdi:{{ mapper[cond] if cond in mapper else 'weather-cloudy-alert' }}
+
+- sensor:
+    - name: Living Room TV Channel Map
+      unique_id: living_room_tv_channel_map
+      state: configured
+      attributes:
+        channels: >
+          {{
+            {
+              'BBC One': 1,
+              'BBC Two': 2,
+              'ITV': 3,
+              'Channel 4': 4,
+              'TLC': 12,
+              'E4': 13,
+              'Quest': 17,
+              'More 4': 18,
+              'Dave': 19,
+              'De ja vu': 74,
+            }
+          }}
+
+- sensor:
+    - name: Living Room TV Source Aliases
+      unique_id: living_room_tv_source_aliases
+      state: "{{ states('media_player.50ex750_series') }}"
+      attributes:
+        source: >
+          {% set source = state_attr('media_player.50ex750_series', 'source') %}
+          {{ 'Xbox' if source == 'HDMI2' else source }}
+        source_list: >
+          {% set sources = state_attr('media_player.50ex750_series', 'source_list') or [] %}
+          {% set channels = state_attr('sensor.living_room_tv_channel_map', 'channels') or {} %}
+          {% set ns = namespace(items=[]) %}
+          {% for item in sources %}
+            {% set ns.items = ns.items + ['Xbox' if item == 'HDMI2' else item] %}
+          {% endfor %}
+          {% for channel in channels %}
+            {% set ns.items = ns.items + [channel] %}
+          {% endfor %}
+          {{ ns.items }}
